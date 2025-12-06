@@ -13,7 +13,11 @@ def get_campaigns(
     query = db.query(models.Campaign)
     if tipo_campania:
         query = query.filter(models.Campaign.tipo_campania == tipo_campania)
-    return query.offset(skip).limit(limit).all()
+    
+    total = query.count()
+    items = query.offset(skip).limit(limit).all()
+    
+    return items, total
 
 def get_campaign(db: Session, campaign_id: str):
     return db.query(models.Campaign)\

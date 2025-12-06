@@ -1,101 +1,105 @@
-# Aplicación de Análisis de Campañas Publicitarias
+## 🚀 Inicio Rápido con Docker (Recomendado)
 
-## Instrucciones
-1. Crea un repositorio publico en tu cuenta de github.
-2. Proveer instrucciones para instalar y levantar en ambiente local la APP
+Si tienes Docker instalado, esta es la forma más sencilla de ejecutar toda la aplicación.
 
-La evaluación tendra la siguiente forma:
+1.  **Clonar el repositorio** (si aún no lo has hecho):
+    ```bash
+    git clone <repository_url>
+    cd prueba-tecnica-fullstack
+    ```
 
-* Back End: 35%
-* Front End: 35%
-* Estructura y legilibilidad del código, incluyendo el uso de buenas prácticas: 30%
-* Bonus points: 20% extra (10% unit tests, 10% deployment en la nube)
+2.  **Construir y ejecutar contenedores**:
+    ```bash
+    docker-compose up --build
+    ```
+    Este comando descargará las imágenes necesarias, construirá el frontend y backend, e iniciará los servicios.
 
-## Objetivo
-Sobre este este esqueleto, construir un API HTTP y una interfaz de aplicación para visualizar y analizar datos de campañas publicitarias.
+3.  **Acceder a la aplicación**:
+    *   **Frontend**: [http://localhost:3000](http://localhost:3000)
+    *   **Documentación API (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-## Funcionalidades Principales
+Para detener la aplicación, usa `Ctrl+C` en la terminal o ejecuta `docker-compose down`.
 
-### Vista Principal de Campañas
-- Tabla con todas las campañas publicitarias
-- Información detallada: nombre, tipo, fechas, impactos y alcance
-- Paginación de resultados (5 elementos por página)
+---
 
-### Sistema de Filtros
-- **Por Tipo de Campaña:**
-  - Mensual
-  - Catorcenal
-- **Por Rango de Fechas:**
-  - Búsqueda de campañas activas en períodos específicos
+## 🛠 Instalación y Ejecución Manual
 
-### Visualización Detallada
-Al seleccionar una campaña, se pueden ver:
+Si prefieres ejecutar los servicios individualmente en tu máquina local.
 
-1. **Resumen de Sitios**
-   - Ventana con gráficas de resumen de sitios
-   - Datos desde `bd_campanias_sitios.csv`
+### Prerrequisitos
+*   Python 3.9+
+*   Node.js 18+
+*   Git Bash (Recomendado en Windows)
 
-2. **Resumen de Períodos**
-   - Ventana con gráficas de desempeño por período
-   - Datos desde `bd_campanias_periodos.csv`
+### 1. Configuración del Backend
 
-3. **Resumen de Campaña**
-   - Ventana con gráficas de resumen general
-   - Datos desde `bd_campanias_agrupado.csv`
+1.  Navega a la carpeta del backend:
+    ```bash
+    cd backend
+    ```
 
-## Stack Tecnológico
+2.  Crea un entorno virtual:
+    ```bash
+    python -m venv venv
+    ```
 
-### Backend
+3.  Activa el entorno virtual:
+    *   **Windows (Git Bash):** `source venv/Scripts/activate`
+    *   **Windows (CMD/PowerShell):** `.\venv\Scripts\activate`
+    *   **Mac/Linux:** `source venv/bin/activate`
 
-#### FastAPI (Python)
-- Framework web moderno y rápido
-- Validación automática con Pydantic
-- Documentación automática (Swagger/OpenAPI)
-- Soporte asíncrono
+4.  Instala las dependencias:
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-#### SQLAlchemy
-- ORM para Python
-- Manejo de base de datos
-- Modelado de datos
+5.  Carga los datos iniciales (Seed de la base de datos):
+    ```bash
+    python seed.py
+    ```
+    *Nota: Esto creará un archivo `campaigns.db` local SQLite.*
 
-#### Uvicorn
-- Servidor ASGI para Python
-- Alto rendimiento
-- Hot-reload en desarrollo
+6.  Inicia el servidor de desarrollo:
+    ```bash
+    python -m uvicorn app.main:app --reload
+    ```
+    El backend estará corriendo en `http://localhost:8000`.
 
-### Frontend
+### 2. Configuración del Frontend
 
-#### React con TypeScript
-- Framework UI
-- Tipado estático
-- Componentes funcionales y hooks
+1.  Abre una nueva terminal y navega a la carpeta del frontend:
+    ```bash
+    cd frontend
+    ```
 
-#### Bibliotecas React
-- `@tanstack/react-table`: Manejo de tablas
-- `react-hook-form`: Gestión de formularios
-- `zod`: Validación de esquemas
-- `axios`: Cliente HTTP
+2.  Instala las dependencias de Node:
+    ```bash
+    npm install
+    ```
 
-#### Vite
-- Bundler y herramienta de desarrollo
-- Hot Module Replacement (HMR)
-- Configuración mínima
+3.  Inicia el servidor de desarrollo:
+    ```bash
+    npm run dev
+    ```
+    El frontend estará disponible generalmente en `http://localhost:5173` (la terminal te confirmará el puerto exacto).
 
-#### CSS
-- Estilos modulares
-- Diseño responsive
+---
 
-## Arquitectura
+## 🧪 Ejecutar Tests
 
-Sigue un patrón cliente-servidor:
-- Backend: API REST
-- Frontend: Interfaz de usuario
-- Comunicación: HTTP/JSON
-- Separación clara de responsabilidades
+El proyecto incluye tests unitarios para verificar la integridad de la API.
 
-## Estructura de Datos
+1.  Asegúrate de tener el entorno virtual del backend activado.
+2.  Desde la carpeta `backend/`:
+    ```bash
+    pytest
+    ```
 
-### Archivos CSV
-- `bd_campanias_agrupado.csv`: Datos generales de campañas
-- `bd_campanias_periodos.csv`: Información por períodos
-- `bd_campanias_sitios.csv`: Detalles de sitios publicitarios que componen las campañas
+---
+
+## 📁 Estructura del Proyecto
+
+*   `backend/`: API REST construida con FastAPI, SQLAlchemy y SQLite.
+*   `frontend/`: SPA construida con React, TypeScript, Vite y Recharts.
+*   `instrucciones.md`: Instrucciones originales de la prueba técnica.
+*   `docker-compose.yml`: Orquestación de contenedores para despliegue simplificado.

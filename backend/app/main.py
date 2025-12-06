@@ -48,10 +48,10 @@ def read_campaigns(
     """
     Get all campaigns with pagination and optional filtering by campaign type.
     """
-    campaigns = crud.get_campaigns(db, skip=skip, limit=limit, tipo_campania=tipo_campania)
+    campaigns, total = crud.get_campaigns(db, skip=skip, limit=limit, tipo_campania=tipo_campania)
     return {
         "data": campaigns,
-        "total": len(campaigns),
+        "total": total,
         "page": skip // limit,
         "pageSize": limit
     }

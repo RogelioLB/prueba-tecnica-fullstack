@@ -123,7 +123,10 @@ function App() {
                     </div>
                 </>
             )}
-            <ModalCampaignDetail campaign={campaniaDetails} />
+            <ModalCampaignDetail
+                campaign={campaniaDetails}
+                onClose={() => setCampaniaDetails(null)}
+            />
         </div>
     );
 }
